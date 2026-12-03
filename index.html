@@ -209,29 +209,40 @@
 		#myModal .case-content { width: 1000px;  }
 		#close { top: 12px !important; right: 16px; width: 36px; height: 36px; }
 	}
+		html { scroll-padding-top: 66px; }
+		@media (prefers-reduced-motion: no-preference) {
+			html { scroll-behavior: smooth; }
+		}
+		.navList li { padding-inline: 0; }
+		.navList li > a { display: block; padding-inline: 20px; position: relative; }
+		.navList li::before, .navList li::after, .navBox::after { pointer-events: none; }
+		@media (max-width: 760px) {
+			html { scroll-padding-top: 80px; }
+			.navList li > a { padding-inline: 3px; }
+		}
 	</style>
 </head>
-<body>
+<body id="home">
 
 	<div class="loding">
 		<img src="image/login.gif" alt=""/>
 	</div>
-	<div class="fiexBg" class="five">
+	<div class="fiexBg five">
 		<div class="bg"></div>
 	</div>
 
 	<div class="navBox fixedNav transition03 autofix_sb">
 
 		<ul class="navList">
-			<li class="active">HOME</li>
-			<li>ABOUT</li>
-			<li>WORKS</li>
-			<li>EXPERIENCE</li>
-			<li>CONTECT</li>
+			<li class="active"><a href="#home" aria-current="location">HOME</a></li>
+			<li><a href="#about">ABOUT</a></li>
+			<li><a href="#works">WORKS</a></li>
+			<li><a href="#experience">EXPERIENCE</a></li>
+			<li><a href="#contact">CONTACT</a></li>
 		</ul>
 	</div>
 
-	<div class="me scale one">
+	<div class="me scale one" id="about">
 		<h2>关于我</h2>
 		<p class="article" style="margin-bottom:70px;">@我的介绍</p>
 		<div class="flex-avator">
@@ -253,7 +264,7 @@
 	<div class="line"></div>
 
 
-	<div class="works scale two">
+	<div class="works scale two" id="works">
 		<div class="boxTitle ">项目展示</div>
 		<p class="article project">@项目介绍
 			<span id="arktitle">【请点击进入】</span>
@@ -357,7 +368,7 @@
 	<div class="line"></div>
 
 
-	<div class="contect scale p-b-107 three">
+	<div class="contect scale p-b-107 three" id="experience">
 		<div class="boxTitle ">工作经验</div>
 
 		<p class="article">@经历介绍</p>
@@ -383,7 +394,7 @@
 
 	<div class="line"></div>
 
-	<div class="contect scale four">
+	<div class="contect scale four" id="contact">
 		<div class="boxTitle ">联系我</div>
 
 		<p class="article">@联系方式</p>
@@ -515,65 +526,39 @@
 			$('body').css("overflow","inherit")
 		})
 
-		$('.navList li').click(function(){
-			var th = $(this).index();
-			var top = $('.one').position().top - $('.navBox').outerHeight();
-			var top1 = $('.two').position().top - $('.navBox').outerHeight();
-			var top2 = $('.three').position().top - $('.navBox').outerHeight();
-			var top3 = $('.four').position().top - $('.navBox').outerHeight();
+	</script>
+	<script>
+		const navigation = document.querySelector('.navBox');
+		const sectionLinks = [...navigation.querySelectorAll('a[href^="#"]')];
+		const sections = sectionLinks.map(link => document.getElementById(link.hash.slice(1)));
 
-			if (th === 0) {
-				$('html,body').animate({scrollTop: 0 + 'px'}, 500);
-			};
+		function updateNavigation() {
+			const page = document.scrollingElement;
+			const atBottom = page.scrollTop > 0 &&
+				page.scrollHeight - page.scrollTop - page.clientHeight <= 2;
+			const headerBottom = navigation.getBoundingClientRect().bottom;
+			let activeIndex = 0;
 
-			if (th === 1) {
-				$('html,body').animate({scrollTop: top + 'px'}, 500);
-			};
+			for (let index = 1; index < sections.length; index++) {
+				if (sections[index].getBoundingClientRect().top <= headerBottom + 10) {
+					activeIndex = index;
+				}
+			}
+			if (atBottom) activeIndex = sections.length - 1;
 
-			if (th === 2) {
-				$('html,body').animate({scrollTop: top1 + 'px'}, 500);
-			};
+			sectionLinks.forEach((link, index) => {
+				const active = index === activeIndex;
+				link.parentElement.classList.toggle('active', active);
+				if (active) link.setAttribute('aria-current', 'location');
+				else link.removeAttribute('aria-current');
+			});
+			navigation.classList.toggle('fixed', activeIndex !== 0);
+		}
 
-			if (th === 3) {
-				$('html,body').animate({scrollTop: top2 + 'px'}, 500);
-			};
-			if (th === 4) {
-				$('html,body').animate({scrollTop: top3 + 'px'}, 500);
-			};
-
-
-			//alert(th)
-		})
-
-		$(window).bind('scroll',function(scroll){
-			var top = $('.two').position().top - 100;
-			var top2 = $('.three').position().top - 100;
-			var top4 = $('.four').position().top - 100;
-			var winScTop = $(window).scrollTop();
-
-			if ($('.one').position().top - 100 <= winScTop) {
-				$('.navList li').eq(1).addClass('active').siblings().removeClass('active')
-				$('.navBox').addClass('fixed')
-			} else {
-				$('.navList li').eq(0).addClass('active').siblings().removeClass('active')
-				$('.navBox').removeClass('fixed')
-			};
-
-			if (top < winScTop) {
-				$('.navList li').eq(2).addClass('active').siblings().removeClass('active')
-			};
-
-			if (top2 < winScTop) {
-				$('.navList li').eq(3).addClass('active').siblings().removeClass('active')
-			};
-
-			if (top4 <= winScTop) {
-				$('.navList li').eq(4).addClass('active').siblings().removeClass('active')
-			};
-
-			console.log(top)
-			// console.log($(window).scrollTop())
-		})
+		window.addEventListener('scroll', updateNavigation, { passive: true });
+		window.addEventListener('resize', updateNavigation);
+		window.addEventListener('load', updateNavigation);
+		updateNavigation();
 	</script>
 </body>
 </html>

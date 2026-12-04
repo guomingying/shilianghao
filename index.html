@@ -17,7 +17,6 @@
 		}
 	body{
 		font-family:htwo !important;
-		/*font-family:hone !important;*/
 	}
 	.flex-border{
 		position: fixed;width: calc(100 - 10px);height: calc(100%);border: solid 5px  #006ef4e6;top: 0;left: 0;right: 0;z-index: -1;
@@ -28,14 +27,6 @@
 			.reveal-modal { visibility: hidden;top: 20px !important; left: 50%; margin-left: -500px; width: 1000px; position: fixed; z-index: 1001;  -moz-border-radius: 0px; -webkit-border-radius: 0px; border-radius: 0px;background-color: #FFF; height: calc(100vh - 40px);overflow: auto;	background#FFF;	}
 				.reveal-modal.small 		{ width: 200px; margin-left: -140px;}
 				.reveal-modal.medium 		{ width: 400px; margin-left: -240px;}	.reveal-modal.large 		{ width: 600px; margin-left: -340px;}	.reveal-modal.xlarge 		{ width: 800px; margin-left: -440px;}		 .close-reveal-modal { font-size: 22px; line-height: 0.5; position: absolute; top: 8px; right: 11px; color: #333; text-shadow: 0 -1px 1px rbga(0,0,0,.6); font-weight: bold; cursor: pointer; 		}
-    /* .fiexBg{    width: calc(100% - 64px);
-    height: calc(100vh);
-    background: url(image/bg.png) no-repeat;
-    background-size: 100%;
-    margin: 0 auto;
-    margin-top: 60px;
-    background-attachment: fixed;
-    overflow: hidden;} */
 	.fiexBg{   width: calc(100% - 64px); height:100vh;background: url(image/bg.png) no-repeat center; background-size: 100%; margin: 0 auto;margin-top: 30px;overflow: hidden;}
 	.navBox{width: 100%;height: 60px;box-sizing:border-box;background: #fff;border: solid 5px  #006ef4e6;border-bottom: none;text-align: center;}
 	.fixedNav{position: fixed;top: 0px;z-index: 999;padding: 0 29px;box-sizing: border-box;}
@@ -98,7 +89,6 @@
 	#close{ width:40px; height: 40px;position: fixed; top: 0px;z-index: 999999;top: 20px;cursor: pointer;
 		right: calc((100% - 1080px)/2); display: none;background: url(image/icon_close.png) no-repeat;background-size: 100% 100%;}
 		.loding{width: calc(100% - 10px);height: calc(100% - 10px);position: fixed;top: 0px;background: #fff;    z-index: 99999;display: flex;justify-content: center; align-items: center;border: solid 5px  #006ef4e6;}
-	/*.scale{transform: scale(0.8);}*/
 	.loding img{
 		transform: scale(0.3);
 	}
@@ -393,13 +383,6 @@
 			["image/after/1.png","image/after/2.png","image/after/3.png"]
 		]
 
-		// $('.worksItem').hover(function(){
-		// 	// $(this).find('.ItemBox').addClass('activeBox')
-		//
-		// },function(){
-		// 	// $(this).find('.ItemBox').removeClass('activeBox')
-		// })
-
 		$('.worksItem').click(function(){
 			var th = $(this).index();
 			var imgHtml = "";
@@ -501,7 +484,6 @@
 			};
 
 
-			//alert(th)
 		})
 
 		$(window).bind('scroll',function(scroll){
@@ -531,7 +513,6 @@
 			};
 
 			console.log(top)
-			// console.log($(window).scrollTop())
 		})
 	</script>
 </body>

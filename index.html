@@ -2,7 +2,6 @@
 <html lang="en">
 <head>
 	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>史良浩</title>
 	<link rel="stylesheet" href="css/public.css">
 	<link rel="icon" href="image/touxiang.png" >
@@ -150,99 +149,50 @@
             50%{opacity: 0.5;}
             100%{opacity: 0.8;}
         }
-	@media (max-width: 1320px) {
-		html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-		.me, .works, .contect, .line {
-			width: calc(100% - 32px);
-			margin-inline: auto;
-			box-sizing: border-box;
+	@media (max-width: 980px){
+        .fiexBg{  width: 1296px;height: 776px;background: url(image/bg.png) no-repeat center; background-size: 100%; margin: 0 auto;margin-top: 60px;overflow: hidden; margin-left: 20px; }
+		#close{
+			width:80px; height: 80px;right: calc((100% - 1160px)/2);top: 220px!important;
 		}
-		.avator img { display: block; width: 100%; height: auto; }
-		.flex-avator { gap: 24px; }
-		.intro, .avator { flex: 1; min-width: 0; }
-		.intro { padding: 32px; }
-		.intro > p:nth-child(2), .intro > ul > li {
-			font: 400 16px/1.7 system-ui, sans-serif;
-			letter-spacing: normal;
-			overflow-wrap: anywhere;
+		.contect,.works{	
+			width: 1296px;
+			margin-left: 25px;
 		}
-		.intro > p:nth-child(2) { margin: 20px 0 14px; }
-		.intro > ul > li { padding-bottom: 14px; }
-		.intro > ul > li:last-child { padding-bottom: 0; }
-		.worksList {
-			width: 100%;
-			display: grid;
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			gap: 28px 20px;
+		.reveal-modal{
+			top: 220px!important;
 		}
-		.worksItem, .worksItem:nth-child(even) { width: auto; height: auto; margin: 0; }
-		.worksItem a > img { display: block; width: 100%; height: auto; }
-		.contectItems { width: min(100%, 1000px); }
-		.ditu { width: 100%; height: auto; }
-		.line::before, .line::after { width: 56%; left: 22%; }
+		.me{
+			padding-left: 20px;
+    		padding-right: 20px;
+		}
+		.worksItem{
+			width: 605px;
+   			
+		}
 	}
-	@media (max-width: 760px) {
-		.fiexBg { width: calc(100% - 32px); height: auto; aspect-ratio: 1.85; margin: 86px auto 0; background-size: contain; }
-		.navBox { height: 74px; padding: 28px 10px 0; }
-		.navList { display: flex; justify-content: space-between; }
-		.navList::after { width: 80px; height: 21px; left: calc(50% - 40px); top: -23px; pointer-events: none; }
-		.navList li { padding: 0 3px; font-size: 11px; line-height: 40px; }
-		.navList li.active::before, .navList li::after { left: 3px; width: calc(100% - 6px); }
-		.me, .p-b-107 { padding-bottom: 42px; }
-		.me { padding-top: 36px; }
-		.me h2, .boxTitle { font-size: 32px; line-height: 1.25; }
-		.boxTitle { padding-top: 36px; }
-		.article { line-height: 38px; }
-		.me > .article { margin-bottom: 28px !important; }
-		.flex-avator { flex-direction: column; align-items: stretch; }
-		.avator, .intro { flex: auto; float: none; width: 100%; }
-		.intro { padding: 22px; }
-		.intro p:first-child { font-size: 24px; line-height: 1.45; letter-spacing: 1px; }
-		.worksList { grid-template-columns: minmax(0, 1fr); padding-top: 26px; margin-bottom: 42px; }
-		.contectItems-work { margin-top: 24px; gap: 14px; flex-direction: column; align-items: stretch; }
-		.contectItems-work > img { width: 100%; height: auto; margin: 0; }
-		.contectItems-work .right .name { margin: 0 0 20px; }
-		.ditu { margin-top: 24px; padding: 8px; }
-	}
-	@media (max-width: 1080px) {
-		#myModal { top: 56px !important; left: 16px; width: calc(100% - 32px); margin-left: 0; height: calc(100% - 72px); }
-		#myModal .case-content { width: 1000px;  }
-		#close { top: 12px !important; right: 16px; width: 36px; height: 36px; }
-	}
-		html { scroll-padding-top: 66px; }
-		@media (prefers-reduced-motion: no-preference) {
-			html { scroll-behavior: smooth; }
-		}
-		.navList li { padding-inline: 0; }
-		.navList li > a { display: block; padding-inline: 20px; position: relative; }
-		.navList li::before, .navList li::after, .navBox::after { pointer-events: none; }
-		@media (max-width: 760px) {
-			html { scroll-padding-top: 80px; }
-			.navList li > a { padding-inline: 3px; }
-		}
 	</style>
 </head>
-<body id="home">
+<body>
 
 	<div class="loding">
 		<img src="image/login.gif" alt=""/>
 	</div>
-	<div class="fiexBg five">
+	<div class="fiexBg" class="five">
 		<div class="bg"></div>
 	</div>
 
 	<div class="navBox fixedNav transition03 autofix_sb">
 
 		<ul class="navList">
-			<li class="active"><a href="#home" aria-current="location">HOME</a></li>
-			<li><a href="#about">ABOUT</a></li>
-			<li><a href="#works">WORKS</a></li>
-			<li><a href="#experience">EXPERIENCE</a></li>
-			<li><a href="#contact">CONTACT</a></li>
+			<li class="active">HOME</li>
+			<li>ABOUT</li>
+			<li>WORKS</li>
+			<li>EXPERIENCE</li>
+			<li>CONTECT</li>
 		</ul>
 	</div>
 
-	<div class="me scale one" id="about">
+	<div class="me scale one">
 		<h2>关于我</h2>
 		<p class="article" style="margin-bottom:70px;">@我的介绍</p>
 		<div class="flex-avator">
@@ -264,7 +214,7 @@
 	<div class="line"></div>
 
 
-	<div class="works scale two" id="works">
+	<div class="works scale two">
 		<div class="boxTitle ">项目展示</div>
 		<p class="article project">@项目介绍
 			<span id="arktitle">【请点击进入】</span>
@@ -368,7 +318,7 @@
 	<div class="line"></div>
 
 
-	<div class="contect scale p-b-107 three" id="experience">
+	<div class="contect scale p-b-107 three">
 		<div class="boxTitle ">工作经验</div>
 
 		<p class="article">@经历介绍</p>
@@ -402,13 +352,13 @@
 
 	<div class="line"></div>
 
-	<div class="contect scale four" id="contact">
+	<div class="contect scale four">
 		<div class="boxTitle ">联系我</div>
 
 		<p class="article">@联系方式</p>
 
 		<div class="ditu">
-			<img src="image/contact.webp" alt="史良浩的联系方式">
+			<img src="image/contact.webp" alt="">
 		</div>
 
 		<p class="message">* 以上作品均为本人所参与的实际项目以及原创作品</p>
@@ -513,60 +463,76 @@
 				}
 			}
 			$('body').css("overflow","hidden")
-			$('#myModal').html('<div class="case-content">' + imgHtml + '</div>');
-			fitCaseContent();
+			$('#myModal').html(imgHtml)
 
 			$('#close').show();
 			console.log(imgHtml)
 		})
-
-		function fitCaseContent() {
-			var modal = document.getElementById('myModal');
-			var content = modal.firstElementChild;
-			if (content) {
-				content.style.zoom = Math.min(1, modal.clientWidth / 1000);
-			}
-		}
-		$(window).on('resize', fitCaseContent);
 
 		$('#close').bind("click", function(){
             $(this).hide();
 			$('body').css("overflow","inherit")
 		})
 
-	</script>
-	<script>
-		const navigation = document.querySelector('.navBox');
-		const sectionLinks = [...navigation.querySelectorAll('a[href^="#"]')];
-		const sections = sectionLinks.map(link => document.getElementById(link.hash.slice(1)));
+		$('.navList li').click(function(){
+			var th = $(this).index();
+			var top = $('.one').position().top;
+			var top1 = $('.two').position().top;
+			var top2 = $('.three').position().top;
+			var top3 = $('.four').position().top;
 
-		function updateNavigation() {
-			const page = document.scrollingElement;
-			const atBottom = page.scrollTop > 0 &&
-				page.scrollHeight - page.scrollTop - page.clientHeight <= 2;
-			const headerBottom = navigation.getBoundingClientRect().bottom;
-			let activeIndex = 0;
+			if (th === 0) {
+				$('html,body').animate({scrollTop: 0 + 'px'}, 500);
+			};
 
-			for (let index = 1; index < sections.length; index++) {
-				if (sections[index].getBoundingClientRect().top <= headerBottom + 10) {
-					activeIndex = index;
-				}
-			}
-			if (atBottom) activeIndex = sections.length - 1;
+			if (th === 1) {
+				$('html,body').animate({scrollTop: top + 'px'}, 500);
+			};
 
-			sectionLinks.forEach((link, index) => {
-				const active = index === activeIndex;
-				link.parentElement.classList.toggle('active', active);
-				if (active) link.setAttribute('aria-current', 'location');
-				else link.removeAttribute('aria-current');
-			});
-			navigation.classList.toggle('fixed', activeIndex !== 0);
-		}
+			if (th === 2) {
+				$('html,body').animate({scrollTop: top1 + 'px'}, 500);
+			};
 
-		window.addEventListener('scroll', updateNavigation, { passive: true });
-		window.addEventListener('resize', updateNavigation);
-		window.addEventListener('load', updateNavigation);
-		updateNavigation();
+			if (th === 3) {
+				$('html,body').animate({scrollTop: top2 + 'px'}, 500);
+			};
+			if (th === 4) {
+				$('html,body').animate({scrollTop: top3 + 'px'}, 500);
+			};
+
+
+			//alert(th)
+		})
+
+		$(window).bind('scroll',function(scroll){
+			var top = $('.two').position().top - 100;
+			var top2 = $('.three').position().top - 100;
+			var top4 = $('.four').position().top - 100;
+			var winScTop = $(window).scrollTop();
+
+			if (770 < winScTop) {
+				$('.navList li').eq(1).addClass('active').siblings().removeClass('active')
+				$('.navBox').addClass('fixed')
+			} else {
+				$('.navList li').eq(0).addClass('active').siblings().removeClass('active')
+				$('.navBox').removeClass('fixed')
+			};
+
+			if (top < winScTop) {
+				$('.navList li').eq(2).addClass('active').siblings().removeClass('active')
+			};
+
+			if (top2 < winScTop) {
+				$('.navList li').eq(3).addClass('active').siblings().removeClass('active')
+			};
+
+			if (5073 <= winScTop) {
+				$('.navList li').eq(4).addClass('active').siblings().removeClass('active')
+			};
+
+			console.log(top)
+			// console.log($(window).scrollTop())
+		})
 	</script>
 </body>
 </html>
